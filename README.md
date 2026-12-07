@@ -1,4 +1,4 @@
-# Landing Page SIP DJKN
+# Landing Page SIP DJKN TEst
 
 Landing page **Sistem Informasi Penilaian DJKN** dibuat dengan React 19, TypeScript, Vite, dan Tailwind CSS 4. Menu, tautan, dan deskripsi diatur dari satu berkas JSON, jadi tidak perlu mengubah kode.
 
