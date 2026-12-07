@@ -1,7 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
-import { hasLink, type ModuleItem } from "../types";
-import ArrowUpRightIcon from "./ArrowUpRight";
+import { Send, X } from "lucide-react";
+import { hasLink, type ChildItem, type ModuleItem } from "../types";
 
 interface Props {
   item: ModuleItem;
@@ -9,13 +8,47 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-const row =
-  "group flex w-full items-center gap-3 rounded-xl border border-primary/12 bg-white p-2.5 transition duration-300 " +
-  "hover:-translate-y-0.5 hover:border-brand/30 hover:bg-soft/60 hover:shadow-[0_16px_35px_-24px_rgba(18,58,96,0.55)] " +
-  "focus-visible:border-brand/40 focus-visible:bg-soft/60 focus-visible:outline-none";
+const card =
+  "group relative flex h-full w-full flex-col rounded-[24px] border border-[#e6ebf3] bg-white p-4 text-left transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] " +
+  "hover:z-10 hover:scale-[1.03] hover:border-[#d3e4fb] hover:bg-[#eaf2fd] hover:shadow-[0_22px_45px_-28px_rgba(18,58,96,0.55)] " +
+  "focus-visible:z-10 focus-visible:scale-[1.03] focus-visible:border-[#d3e4fb] focus-visible:bg-[#eaf2fd] focus-visible:outline-none " +
+  "active:z-10 active:scale-[1.03] active:border-[#d3e4fb] active:bg-[#eaf2fd] sm:p-5";
 
-const rowDisabled =
-  "group flex w-full items-center gap-3 rounded-xl border border-primary/5 bg-soft/40 p-2.5 text-primary/45";
+const pill =
+  "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-[13px] font-semibold leading-none text-white sm:px-5 sm:text-[15px]";
+
+function CardBody({ child }: { child: ChildItem }) {
+  return (
+    <>
+      {child.gambar && (
+        <img
+          src={child.gambar}
+          alt=""
+          loading="lazy"
+          className="aspect-video w-full rounded-2xl object-cover"
+        />
+      )}
+
+      <div className="flex flex-1 items-center gap-4 pt-5">
+        <div className="min-w-0 flex-1">
+          <span className="block text-[18px] font-bold leading-snug text-primary sm:text-[20px]">
+            {child.nama}
+          </span>
+          {child.deskripsi && (
+            <span className="mt-2 block text-[14px] leading-snug text-primary/55 sm:text-[15px]">
+              {child.deskripsi}
+            </span>
+          )}
+        </div>
+
+        <span className={pill}>
+          <Send className="h-4 w-4 shrink-0" strokeWidth={2.4} aria-hidden="true" />
+          Buka
+        </span>
+      </div>
+    </>
+  );
+}
 
 export default function ModuleModal({ item, open, onOpenChange }: Props) {
   const children = item.child ?? [];
@@ -25,21 +58,21 @@ export default function ModuleModal({ item, open, onOpenChange }: Props) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-primary/55 backdrop-blur-md data-[state=open]:animate-fade data-[state=closed]:animate-veil-out" />
 
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[412px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[20px] bg-white p-5 shadow-[0_40px_95px_-28px_rgba(4,18,48,0.8)] focus:outline-none data-[state=open]:animate-modal-in data-[state=closed]:animate-modal-out xl:max-w-[440px] xl:p-6 3xl:max-w-[500px] 3xl:p-7">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[1240px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[26px] bg-white p-5 shadow-[0_40px_95px_-28px_rgba(4,18,48,0.8)] focus:outline-none data-[state=open]:animate-modal-in data-[state=closed]:animate-modal-out sm:p-7 lg:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <Dialog.Title className="text-[18px] font-bold leading-tight text-primary">
+              <Dialog.Title className="text-[22px] font-extrabold leading-tight tracking-[-0.01em] text-primary sm:text-[26px] lg:text-[28px]">
                 {item.modul}
               </Dialog.Title>
-              <Dialog.Description className="mt-1 text-[12px] text-primary/55">
+              <Dialog.Description className="mt-1.5 text-[13px] text-primary/55 sm:mt-2 sm:text-[15px]">
                 Pilih aplikasi yang ingin anda akses
               </Dialog.Description>
             </div>
             <Dialog.Close
               aria-label="Tutup"
-              className="-mr-1.5 -mt-1.5 grid h-8 w-8 shrink-0 place-items-center rounded-full text-primary/70 transition hover:bg-soft hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#eef1f6] text-primary transition hover:bg-[#e3e9f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:h-11 sm:w-11"
             >
-              <X className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              <X className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={2.2} aria-hidden="true" />
             </Dialog.Close>
           </div>
 
@@ -49,51 +82,24 @@ export default function ModuleModal({ item, open, onOpenChange }: Props) {
             </p>
           )}
 
-          <ul className="mt-4 space-y-2.5">
-            {children.map((c, i) => {
-              const inner = (
-                <>
-                  {c.gambar && (
-                    <img
-                      src={c.gambar}
-                      alt=""
-                      className="h-[52px] w-[52px] shrink-0 rounded-lg object-cover"
-                    />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[13.5px] font-bold leading-snug text-primary">
-                      {c.nama}
-                    </span>
-                    {c.deskripsi && (
-                      <span className="mt-0.5 block text-[11.5px] leading-snug text-primary/55">
-                        {c.deskripsi}
-                      </span>
-                    )}
-                  </span>
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-primary transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                  </span>
-                </>
-              );
-
-              return (
-                <li
-                  key={c.nama}
-                  className="animate-row-in"
-                  style={{ animationDelay: `${60 + i * 55}ms` }}
-                >
-                  {hasLink(c.link) ? (
-                    <a href={c.link} className={row}>
-                      {inner}
-                    </a>
-                  ) : (
-                    <div aria-disabled="true" className={rowDisabled}>
-                      {inner}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
+          <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-6 lg:grid-cols-3 lg:gap-6">
+            {children.map((c, i) => (
+              <li
+                key={c.nama}
+                className="animate-row-in"
+                style={{ animationDelay: `${60 + i * 55}ms` }}
+              >
+                {hasLink(c.link) ? (
+                  <a href={c.link} className={card}>
+                    <CardBody child={c} />
+                  </a>
+                ) : (
+                  <div className={card}>
+                    <CardBody child={c} />
+                  </div>
+                )}
+              </li>
+            ))}
           </ul>
         </Dialog.Content>
       </Dialog.Portal>
